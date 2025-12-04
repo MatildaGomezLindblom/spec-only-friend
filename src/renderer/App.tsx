@@ -19,9 +19,9 @@ export default function App() {
     try {
       // Create varied prompts for more interesting messages
       const prompts = [
-        'Write a brief, encouraging message (max 20 words) to a lonely developer.',
-        'Create a short, playful message (max 20 words) that a digital pet would say.',
-        'Generate a concise, positive message (max 20 words) from a friendly desktop assistant.',
+        'Skriv ett kort, uppmuntrande meddelande (max 20 ord) till en ensam utvecklare.',
+        'Skapa ett kort, lekfullt meddelande (max 20 ord) som en digital kompis skulle säga.',
+        'Generera ett koncist, positivt meddelande (max 20 ord) från en vänlig skrivbordsassistent.',
       ];
 
       const randomPrompt =

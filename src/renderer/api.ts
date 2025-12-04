@@ -12,7 +12,7 @@ export async function askPet(prompt: string): Promise<string> {
       // backend returns { error, code? } on errors
       const msg =
         (data && data.error) ||
-        `Request failed with status ${res.status}`;
+        `Förfrågan misslyckades med status ${res.status}`;
       throw new Error(msg);
     }
   
@@ -46,7 +46,7 @@ export async function getGitCommits(
     return {
       success: false,
       commits: [],
-      error: error instanceof Error ? error.message : 'Unknown error',
+      error: error instanceof Error ? error.message : 'Okänt fel',
     };
   }
 }
@@ -67,7 +67,7 @@ export async function getGitRemote(repoPath?: string): Promise<{
     return {
       success: false,
       remote: null,
-      error: error instanceof Error ? error.message : 'Unknown error',
+      error: error instanceof Error ? error.message : 'Okänt fel',
     };
   }
 }

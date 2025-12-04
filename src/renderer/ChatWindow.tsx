@@ -102,15 +102,15 @@ export default function ChatWindow({ isOpen, onClose }: ChatWindowProps) {
           const commitsResult = await getGitCommits(5, repoPath);
           if (commitsResult.success && commitsResult.commits.length > 0) {
             gitCommits = commitsResult.commits;
-            const repoInfo = repoPath ? ` from ${repoPath}` : '';
-            commitsContext = `\n\nRecent git commits${repoInfo}:\n${gitCommits
+            const repoInfo = repoPath ? ` från ${repoPath}` : '';
+            commitsContext = `\n\nSenaste git-commits${repoInfo}:\n${gitCommits
               .map(
                 (c) =>
-                  `- ${c.hash} (${c.date}): ${c.message} by ${c.author}`,
+                  `- ${c.hash} (${c.date}): ${c.message} av ${c.author}`,
               )
               .join('\n')}\n`;
           } else if (commitsResult.error) {
-            commitsContext = `\n\nNote: Could not read git commits${repoPath ? ` from ${repoPath}` : ''} (${commitsResult.error}).`;
+            commitsContext = `\n\nObs: Kunde inte läsa git-commits${repoPath ? ` från ${repoPath}` : ''} (${commitsResult.error}).`;
           }
         } catch (error) {
           console.error('Error fetching git commits:', error);
@@ -126,9 +126,22 @@ export default function ChatWindow({ isOpen, onClose }: ChatWindowProps) {
         })
         .join('\n');
 
-      const prompt = `You are an honest and feisty and sassy developer companion having a conversation. Keep responses brief and realistic (max 30 words). Maintain context from the conversation.
+      // Build a more structured prompt with clear system instructions
+      const systemInstructions = `Du är en AI-assistent som hjälper en utvecklare att översätta frustrationer till meddelanden för icke-tekniska kollegor och ger allmän support.
 
-${conversationHistory.length > 0 ? `Recent conversation:\n${conversationHistory}\n\n` : ''}${commitsContext}Respond to the user's latest message: "${userMessage.text}"`;
+VIKTIGA REGLER:
+- Håll svaren korta och realistiska (max 30 ord)
+- Behåll kontexten från konversationen
+- OM användaren uttryckligen ber: "förklara för mina kollegor att...", "översätt till kollegor", "hur säger jag till teamet..." eller liknande:
+    → Då ska du översätta användarens tekniska frustration med enkla och roliga metaforer, roliga bilder och brainrot gen-z-slang (t.ex. skibidi, rizz, 67, goofy ahh, aura, sigma).`
+      const prompt = `${systemInstructions}
+
+${conversationHistory.length > 0 ? `Senaste konversationen:\n${conversationHistory}\n\n` : ''}${commitsContext}Användarens senaste meddelande: "${userMessage.text}"
+
+Svara nu som Bosse:`;
+
+      // Debug: log the prompt to see what's being sent
+      console.log('Sending prompt to AI:', prompt);
 
       const response = await askPet(prompt);
 
@@ -144,7 +157,7 @@ ${conversationHistory.length > 0 ? `Recent conversation:\n${conversationHistory}
       console.error('Failed to get pet response:', error);
       const errorMessage: Message = {
         id: Date.now() + 1,
-        text: "Sorry, I'm having trouble responding right now. Try again later!",
+        text: 'Förlåt, jag har problem med att svara just nu. Försök igen senare!',
         sender: 'Bosse',
         timestamp: new Date(),
       };
@@ -172,15 +185,15 @@ ${conversationHistory.length > 0 ? `Recent conversation:\n${conversationHistory}
         className="chat-window"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
-        aria-label="Chat with pet"
+        aria-label="Chatta med husdjur"
       >
         <div className="chat-window-header">
-          <h3>Chat with Bosse</h3>
+          <h3>Chatta med Bosse</h3>
           <button
             className="chat-window-close"
             onClick={onClose}
             type="button"
-            aria-label="Close chat"
+            aria-label="Stäng chatt"
           >
             ×
           </button>
@@ -188,10 +201,10 @@ ${conversationHistory.length > 0 ? `Recent conversation:\n${conversationHistory}
         <div className="chat-messages">
           {messages.length === 0 && (
             <div className="chat-empty-state">
-              <p>Start a conversation with Bosse!</p>
+              <p>Starta en konversation med Bosse!</p>
               <p style={{ fontSize: '12px', marginTop: '8px', opacity: 0.7 }}>
-                Tip: Ask about commits from any repo, e.g., "commits in
-                /path/to/repo" or "git commits from ~/projects/myapp"
+                Tips: Fråga om commits från vilket repo som helst, t.ex. "commits i
+                /sökväg/till/repo" eller "git commits från ~/projekt/mittapp"
               </p>
             </div>
           )}
@@ -224,7 +237,7 @@ ${conversationHistory.length > 0 ? `Recent conversation:\n${conversationHistory}
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
             onKeyPress={handleKeyPress}
-            placeholder="Type a message..."
+            placeholder="Skriv ett meddelande..."
             disabled={isLoading}
           />
           <button
@@ -232,9 +245,9 @@ ${conversationHistory.length > 0 ? `Recent conversation:\n${conversationHistory}
             onClick={sendMessage}
             disabled={!inputText.trim() || isLoading}
             type="button"
-            aria-label="Send message"
+            aria-label="Skicka meddelande"
           >
-            Send
+            Skicka
           </button>
         </div>
       </div>

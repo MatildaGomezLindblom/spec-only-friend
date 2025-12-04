@@ -10,8 +10,8 @@ export default function ChatIcon({ onClick }: ChatIconProps) {
       className="chat-icon"
       onClick={onClick}
       type="button"
-      aria-label="Open chat"
-      title="Chat with pet"
+      aria-label="Öppna chatt"
+      title="Chatta med Bosse"
     >
       <svg
         width="20"

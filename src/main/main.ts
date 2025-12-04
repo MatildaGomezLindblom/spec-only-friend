@@ -79,7 +79,7 @@ async function getGitCommits(
       const expandedPath = expandPath(repoPath);
       const resolvedPath = path.resolve(expandedPath);
       if (!existsSync(resolvedPath)) {
-        throw new Error(`Path does not exist: ${resolvedPath}`);
+        throw new Error(`Sökvägen finns inte: ${resolvedPath}`);
       }
       gitRoot = resolvedPath;
     } else {
@@ -137,12 +137,12 @@ async function getGitCommits(
         }
 
         if (!foundGit) {
-          throw new Error('Not a git repository');
+          throw new Error('Inte en git-repository');
         }
       }
 
       if (!foundGitRoot) {
-        throw new Error('Not a git repository');
+        throw new Error('Inte en git-repository');
       }
 
       gitRoot = foundGitRoot;
@@ -151,7 +151,7 @@ async function getGitCommits(
     // Verify it's a git repository
     const gitPath = path.join(gitRoot, '.git');
     if (!existsSync(gitPath)) {
-      throw new Error(`Not a git repository: ${gitRoot}`);
+      throw new Error(`Inte en git-repository: ${gitRoot}`);
     }
 
     // Get recent commits with format: hash|author|date|message
@@ -195,11 +195,11 @@ ipcMain.handle(
       const commits = await getGitCommits(limit, repoPath);
       return { success: true, commits };
     } catch (error) {
-      return {
-        success: false,
-        error: error instanceof Error ? error.message : 'Unknown error',
-        commits: [],
-      };
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'Okänt fel',
+      commits: [],
+    };
     }
   },
 );
@@ -234,7 +234,7 @@ ipcMain.handle('git-remote', async (_event, repoPath?: string) => {
       if (existsSync(projectGitPath)) {
         gitRoot = projectRoot;
       } else {
-        throw new Error('Not a git repository');
+        throw new Error('Inte en git-repository');
       }
     }
 
@@ -251,7 +251,7 @@ ipcMain.handle('git-remote', async (_event, repoPath?: string) => {
   } catch (error) {
     return {
       success: false,
-      error: error instanceof Error ? error.message : 'Unknown error',
+      error: error instanceof Error ? error.message : 'Okänt fel',
       remote: null,
     };
   }
