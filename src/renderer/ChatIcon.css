@@ -1,0 +1,37 @@
+.chat-icon {
+  position: absolute;
+  z-index: 20;
+  top: 60%;
+  left: calc(100% + 15px);
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  background: white;
+  border: 2px solid #667eea;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s;
+  -webkit-app-region: no-drag;
+  color: #667eea;
+}
+
+.chat-icon:hover {
+  background: #667eea;
+  color: white;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.chat-icon:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.chat-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
